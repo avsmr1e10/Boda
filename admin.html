@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de invitados — Admin</title>
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+  <header class="admin-header">
+    <h1>Panel de invitados</h1>
+    <p class="admin-sub">Solo para los novios</p>
+  </header>
+
+  <section class="admin-stats" id="stats">
+    <div class="stat-card">
+      <span class="stat-label">Total respuestas</span>
+      <span class="stat-value" id="statTotal">0</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Asisten</span>
+      <span class="stat-value stat-ok" id="statSi">0</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">No asisten</span>
+      <span class="stat-value stat-no" id="statNo">0</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Acompañantes</span>
+      <span class="stat-value" id="statAcomp">0</span>
+    </div>
+  </section>
+
+  <section class="admin-controls">
+    <input type="text" id="search" placeholder="Buscar por nombre o apellidos…" />
+    <select id="filter">
+      <option value="todos">Todos</option>
+      <option value="si">Asisten</option>
+      <option value="no">No asisten</option>
+    </select>
+    <button id="exportCsv" class="btn-admin">Exportar CSV</button>
+  </section>
+
+  <section class="admin-table-wrapper">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th data-sort="fecha">Fecha</th>
+          <th data-sort="nombre">Nombre</th>
+          <th data-sort="apellidos">Apellidos</th>
+          <th data-sort="asistencia">Asistencia</th>
+          <th>Acompañante</th>
+          <th>Intolerancias</th>
+          <th>Mensaje</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody">
+        <tr><td colspan="7" class="loading">Cargando datos…</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

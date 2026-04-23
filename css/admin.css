@@ -1,0 +1,176 @@
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #faf9f7;
+  margin: 0;
+  padding: 0;
+  color: #1e1a16;
+}
+
+.admin-header {
+  text-align: center;
+  padding: 2rem 1rem 1rem;
+}
+
+.admin-header h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.admin-sub {
+  color: #7a6f64;
+  margin-top: .25rem;
+}
+
+/* Stats */
+.admin-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  padding: 0 1rem 1.5rem;
+}
+
+.stat-card {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: .75rem 1.25rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,.05);
+  min-width: 140px;
+}
+
+.stat-label {
+  display: block;
+  font-size: .8rem;
+  color: #7a6f64;
+  margin-bottom: .25rem;
+}
+
+.stat-value {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.stat-ok {
+  color: #1e8449;
+}
+
+.stat-no {
+  color: #c0392b;
+}
+
+/* Controls */
+.admin-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  padding: 0 1rem 1.5rem;
+}
+
+.admin-controls input,
+.admin-controls select {
+  padding: .75rem 1rem;
+  border: 1px solid #ddd5c8;
+  border-radius: 6px;
+  font-size: .95rem;
+  min-width: 220px;
+}
+
+.btn-admin {
+  padding: .75rem 1.25rem;
+  border-radius: 6px;
+  border: 1px solid #b5935a;
+  background: #b5935a;
+  color: #fff;
+  font-size: .9rem;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+.btn-admin:hover {
+  background: #8c6f3e;
+  transform: translateY(-1px);
+}
+
+/* Table */
+.admin-table-wrapper {
+  max-width: 1200px;
+  margin: 0 auto 2rem;
+  padding: 0 1rem 1rem;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,.04);
+}
+
+.admin-table th,
+.admin-table td {
+  padding: .75rem 1rem;
+  border-bottom: 1px solid #eee;
+  font-size: .9rem;
+  vertical-align: top;
+}
+
+.admin-table th {
+  background: #f2ede6;
+  text-align: left;
+  font-weight: 600;
+  font-size: .85rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.admin-table th[data-sort]:after {
+  content: " ⇅";
+  font-size: .75rem;
+  color: #7a6f64;
+}
+
+.admin-table tr:last-child td {
+  border-bottom: none;
+}
+
+.loading {
+  text-align: center;
+  padding: 2rem;
+  color: #7a6f64;
+}
+
+/* Badges */
+.badge {
+  display: inline-block;
+  padding: .15rem .5rem;
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 500;
+}
+
+.badge-si {
+  background: rgba(39,174,96,.12);
+  color: #1e8449;
+}
+
+.badge-no {
+  background: rgba(192,57,43,.12);
+  color: #c0392b;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .admin-table-wrapper {
+    padding: 0 .5rem 1rem;
+  }
+
+  .admin-table {
+    font-size: .85rem;
+  }
+
+  .admin-table th,
+  .admin-table td {
+    padding: .5rem .6rem;
+  }
+}

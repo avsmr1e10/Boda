@@ -147,3 +147,45 @@ document
 
   els.forEach((el) => obs.observe(el));
 })();
+
+/* TIMELINE ANIMATION */
+(function initTimelineAnimation() {
+  const items = document.querySelectorAll(".timeline-item");
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) e.target.classList.add("visible");
+    });
+  }, { threshold: 0.2 });
+
+  items.forEach((item) => obs.observe(item));
+})();
+
+/* COUNTDOWN HERO */
+(function initCountdown() {
+  const el = document.getElementById("countdown");
+  if (!el) return;
+
+  const target = new Date("2027-09-04T18:00:00");
+
+  function update() {
+    const now = new Date();
+    let diff = target - now;
+
+    if (diff <= 0) {
+      el.textContent = "¡Hoy es el gran día!";
+      clearInterval(timer);
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    diff -= days * 1000 * 60 * 60 * 24;
+    const hours = Math.floor(diff / (1000 * 60 * 60));
+    diff -= hours * 1000 * 60 * 60;
+    const minutes = Math.floor(diff / (1000 * 60));
+
+    el.textContent = `${days} días · ${hours} h · ${minutes} min`;
+  }
+
+  update();
+  const timer = setInterval(update, 60000);
+})();
