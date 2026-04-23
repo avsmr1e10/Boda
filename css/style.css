@@ -582,18 +582,22 @@ a:hover { text-decoration: underline; }
   background: rgba(250,249,247,.97) !important;
   backdrop-filter: blur(8px);
 }
+/* Cuando el menú está abierto, el nav debe ser un panel completo */
+.nav.open {
+  padding: 0 !important;
+  background: rgba(250,249,247,.97) !important;
+  backdrop-filter: blur(8px);
+}
+
+/* El UL ocupa toda la pantalla sin huecos */
+.nav.open ul {
+  padding-top: 4rem; /* espacio para la X */
+}
+
+/* La X siempre oscura */
 .nav.open .nav-toggle span {
   background: var(--color-ink) !important;
 }
-
-.nav.open ul {
-  padding-top: 4rem; /* para que no quede pegado al borde */
-}
-
-.nav.open {
-  padding: 0 !important;
-}
-
 .info-photo {
   width: 100%;
   border-radius: 8px;
