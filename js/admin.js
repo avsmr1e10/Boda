@@ -73,7 +73,6 @@ function renderTable(familias) {
       <td>${edadReal(p)}</td>
       <td>${badge(p.asistencia)}</td>
       <td>${p.intolerancias || "—"}</td>
-      <td>${p.menuInfantil === "si" ? "Sí" : "No"}</td>
       <td>${p.mensaje || "—"}</td>
     `;
     tbody.appendChild(trP);
@@ -83,11 +82,9 @@ function renderTable(familias) {
       tr.classList.add("child-row");
       tr.innerHTML = `
         <td>↳ ${m.nombre} ${m.apellidos}</td>
-        <td>${m.tipo}</td>
         <td>${edadReal(m)}</td>
         <td>${badge(m.asistencia)}</td>
         <td>${m.intolerancias || "—"}</td>
-        <td>${m.menuInfantil === "si" ? "Sí" : "No"}</td>
         <td>—</td>
       `;
       tbody.appendChild(tr);
