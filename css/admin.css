@@ -140,7 +140,16 @@ body {
   color: #7a6f64;
 }
 
-/* Badges */
+/* Family grouping */
+.family-row {
+  background: #f8f5ef;
+  font-weight: 600;
+}
+
+.child-row {
+  background: #fff;
+}
+
 .badge {
   display: inline-block;
   padding: .15rem .5rem;
@@ -159,16 +168,21 @@ body {
   color: #c0392b;
 }
 
+.type-tag {
+  display: inline-block;
+  padding: .15rem .5rem;
+  border-radius: 6px;
+  font-size: .75rem;
+  background: #e8e2d9;
+  color: #6b5e52;
+}
+
+.type-tag.invitado { background: #d9e8ff; color: #2c4a7a; }
+.type-tag.acompañante { background: #ffe9d6; color: #7a4a2c; }
+.type-tag.niño { background: #fff3b0; color: #7a6a2c; }
+
 /* Responsive */
 @media (max-width: 768px) {
-  .admin-table-wrapper {
-    padding: 0 .5rem 1rem;
-  }
-
-  .admin-table {
-    font-size: .85rem;
-  }
-
   .admin-table th,
   .admin-table td {
     padding: .5rem .6rem;

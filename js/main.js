@@ -85,7 +85,25 @@ document
       intoleranciasInvitado: document.getElementById("intoleranciasInvitado").value.trim(),
       intoleranciasAcompanante: document.getElementById("intoleranciasAcompanante").value.trim(),
       mensaje: document.getElementById("mensaje").value.trim(),
+
+      // NUEVO:
+      ninos: document.querySelector('input[name="ninos"]:checked')?.value || "no",
+      listaNinos: []
     };
+
+    // Si hay niños, los añadimos
+    if (data.ninos === "si") {
+      const cantidad = parseInt(document.getElementById("cantidadNinos").value || 0);
+
+      for (let i = 1; i <= cantidad; i++) {
+        data.listaNinos.push({
+          nombre: document.getElementById(`ninoNombre${i}`).value.trim(),
+          apellidos: document.getElementById(`ninoApellidos${i}`).value.trim(),
+          intolerancias: document.getElementById(`ninoIntolerancias${i}`).value.trim()
+        });
+      }
+    }
+
 
     setLoading(true);
 
@@ -189,3 +207,44 @@ document
   update();
   const timer = setInterval(update, 60000);
 })();
+
+// Mostrar/ocultar acompañante
+document.querySelectorAll("input[name='acompanante']").forEach(r => {
+  r.addEventListener("change", () => {
+    document.getElementById("grupoAcompanante").style.display =
+      r.value === "si" ? "block" : "none";
+  });
+});
+
+// Mostrar/ocultar niños
+document.querySelectorAll("input[name='ninos']").forEach(r => {
+  r.addEventListener("change", () => {
+    const grupo = document.getElementById("grupoNinos");
+    grupo.style.display = r.value === "si" ? "block" : "none";
+  });
+});
+
+// Generar campos para niños
+document.getElementById("cantidadNinos").addEventListener("input", () => {
+  const n = parseInt(document.getElementById("cantidadNinos").value || 0);
+  const cont = document.getElementById("listaNinos");
+  cont.innerHTML = "";
+
+  for (let i = 1; i <= n; i++) {
+    cont.innerHTML += `
+      <div class="form-group">
+        <label>Nombre del niño ${i}</label>
+        <input type="text" id="ninoNombre${i}" />
+      </div>
+      <div class="form-group">
+        <label>Apellidos del niño ${i}</label>
+        <input type="text" id="ninoApellidos${i}" />
+      </div>
+      <div class="form-group">
+        <label>Intolerancias del niño ${i}</label>
+        <input type="text" id="ninoIntolerancias${i}" />
+      </div>
+      <hr>
+    `;
+  }
+});

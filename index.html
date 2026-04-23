@@ -180,6 +180,10 @@
           </div>
           <span class="field-error" id="errorAsistencia"></span>
         </div>
+        <div class="form-group">
+          <label for="intoleranciasInvitado">Alergias/Intolerancias</label>
+          <input type="text" id="intoleranciasInvitado" />
+        </div>
 
         <div class="form-group">
           <label>¿Llevarás acompañante?</label>
@@ -196,34 +200,45 @@
             </label>
           </div>
         </div>
-
         <div id="grupoAcompanante" style="display:none;">
           <div class="form-group">
-            <label for="nombreAcompanante">Nombre acompañante</label>
+            <label for="nombreAcompanante">Nombre</label>
             <input type="text" id="nombreAcompanante" />
           </div>
 
           <div class="form-group">
-            <label for="apellidosAcompanante">Apellidos acompañante</label>
+            <label for="apellidosAcompanante">Apellidos</label>
             <input type="text" id="apellidosAcompanante" />
           </div>
 
           <div class="form-group">
-            <label for="intoleranciasAcompanante">Intolerancias acompañante</label>
+            <label for="intoleranciasAcompanante">Alergias / Intolerancias</label>
             <input type="text" id="intoleranciasAcompanante" />
           </div>
         </div>
-
         <div class="form-group">
-          <label for="intoleranciasInvitado">Intolerancias del invitado</label>
-          <input type="text" id="intoleranciasInvitado" />
+          <label>¿Llevarás niños?</label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="ninos" value="si" />
+              <span class="radio-custom"></span>
+              Sí
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="ninos" value="no" checked />
+              <span class="radio-custom"></span>
+              No
+            </label>
+          </div>
         </div>
+        <div id="grupoNinos" style="display:none;">
+          <div class="form-group">
+            <label for="cantidadNinos">¿Cuántos niños?</label>
+            <input type="number" id="cantidadNinos" min="1" max="10" />
+          </div>
 
-        <div class="form-group">
-          <label for="mensaje">Mensaje para los novios (opcional)</label>
-          <textarea id="mensaje" rows="4"></textarea>
+          <div id="listaNinos"></div>
         </div>
-
         <button type="submit" class="btn btn-primary" id="submitBtn">
           <span class="btn-text">Enviar confirmación</span>
           <span class="btn-loading" hidden>Enviando…</span>

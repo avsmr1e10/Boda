@@ -10,13 +10,21 @@
 
   <header class="admin-header">
     <h1>Panel de invitados</h1>
-    <p class="admin-sub">Solo para los novios</p>
+    <p class="admin-sub">Gestión de invitados</p>
   </header>
 
   <section class="admin-stats" id="stats">
     <div class="stat-card">
-      <span class="stat-label">Total respuestas</span>
+      <span class="stat-label">Total personas</span>
       <span class="stat-value" id="statTotal">0</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Adultos</span>
+      <span class="stat-value" id="statAdultos">0</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Niños</span>
+      <span class="stat-value" id="statNinos">0</span>
     </div>
     <div class="stat-card">
       <span class="stat-label">Asisten</span>
@@ -25,10 +33,6 @@
     <div class="stat-card">
       <span class="stat-label">No asisten</span>
       <span class="stat-value stat-no" id="statNo">0</span>
-    </div>
-    <div class="stat-card">
-      <span class="stat-label">Acompañantes</span>
-      <span class="stat-value" id="statAcomp">0</span>
     </div>
   </section>
 
@@ -46,17 +50,16 @@
     <table class="admin-table">
       <thead>
         <tr>
-          <th data-sort="fecha">Fecha</th>
           <th data-sort="nombre">Nombre</th>
-          <th data-sort="apellidos">Apellidos</th>
+          <th data-sort="tipo">Tipo</th>
+          <th data-sort="edad">Edad</th>
           <th data-sort="asistencia">Asistencia</th>
-          <th>Acompañante</th>
           <th>Intolerancias</th>
           <th>Mensaje</th>
         </tr>
       </thead>
       <tbody id="tableBody">
-        <tr><td colspan="7" class="loading">Cargando datos…</td></tr>
+        <tr><td colspan="6" class="loading">Cargando datos…</td></tr>
       </tbody>
     </table>
   </section>
