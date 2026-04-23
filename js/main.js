@@ -1,6 +1,5 @@
-/* ENDPOINT REAL */
-const RSVP_ENDPOINT =
-  "https://script.google.com/macros/s/AKfycbxKZSSuzVhSSuhbn5NuqktOwK1e1IfrWSxC05YBhlbrG0uB3PkR948d9DV7OcY2GsM7NA/exec";
+/* ENDPOINT */
+const RSVP_ENDPOINT = "/api/rsvp";
 
 /* Mostrar/ocultar acompañante */
 (function initAcompananteToggle() {
