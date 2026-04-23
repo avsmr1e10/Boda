@@ -576,3 +576,34 @@ a:hover { text-decoration: underline; }
 @media (max-width: 480px) {
   .section { padding: 4rem 1rem; }
 }
+
+.info-photo {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: .75rem;
+  object-fit: cover;
+  height: 160px;
+}
+
+.btn-small {
+  display: inline-block;
+  padding: .5rem 1rem;
+  background: var(--color-accent);
+  color: white;
+  border-radius: 6px;
+  font-size: .85rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  margin-top: .5rem;
+  transition: background .2s ease;
+}
+
+.btn-small:hover {
+  background: var(--color-accent-dk);
+}
+
+.map-buttons {
+  display: flex;
+  gap: .5rem;
+  margin-top: .75rem;
+}
