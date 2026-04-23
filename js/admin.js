@@ -14,11 +14,8 @@ function agruparFamilias(rows) {
   const familias = {};
 
   rows.forEach((r) => {
-    const id = r.id;
-    const vinc = r.vinculadoA;
-
-    if (!vinc) {
-      familias[id] = { principal: r, miembros: [] };
+    if (!r.vinculadoA) {
+      familias[r.id] = { principal: r, miembros: [] };
     }
   });
 
@@ -31,19 +28,19 @@ function agruparFamilias(rows) {
   return Object.values(familias);
 }
 
+/* Calcular edad real */
+function edadReal(r) {
+  if (r.menuInfantil === "si") return "Niño";
+  if (r.tipo === "niño" && r.menuInfantil === "no") return "Adulto (niño)";
+  return "Adulto";
+}
+
 /* Estadísticas */
 function updateStats(rows) {
   const total = rows.length;
 
-  // Niño con menú infantil = niño
-  // Niño sin menú infantil = adulto
-  const adultos = rows.filter(r =>
-    r.edad === "adulto" || (r.tipo === "niño" && r.menuInfantil === "no")
-  ).length;
-
-  const ninos = rows.filter(r =>
-    r.tipo === "niño" && r.menuInfantil === "si"
-  ).length;
+  const ninos = rows.filter(r => edadReal(r) === "Niño").length;
+  const adultos = total - ninos;
 
   const si = rows.filter(r => r.asistencia === "si").length;
   const no = rows.filter(r => r.asistencia === "no").length;
@@ -55,7 +52,7 @@ function updateStats(rows) {
   document.getElementById("statNo").textContent = no;
 }
 
-/* Render */
+/* Render tabla */
 function renderTable(familias) {
   const tbody = document.getElementById("tableBody");
   tbody.innerHTML = "";
@@ -68,28 +65,26 @@ function renderTable(familias) {
   familias.forEach((f) => {
     const p = f.principal;
 
-    // Fila principal
     const trP = document.createElement("tr");
     trP.classList.add("family-row");
     trP.innerHTML = `
       <td>${p.nombre} ${p.apellidos}</td>
-      <td><span class="type-tag invitado">Invitado</span></td>
-      <td>${p.edad}</td>
+      <td>Invitado</td>
+      <td>${edadReal(p)}</td>
       <td>${badge(p.asistencia)}</td>
       <td>${p.intolerancias || "—"}</td>
-      <td>—</td>
+      <td>${p.menuInfantil === "si" ? "Sí" : "No"}</td>
       <td>${p.mensaje || "—"}</td>
     `;
     tbody.appendChild(trP);
 
-    // Miembros
     f.miembros.forEach((m) => {
       const tr = document.createElement("tr");
       tr.classList.add("child-row");
       tr.innerHTML = `
         <td>↳ ${m.nombre} ${m.apellidos}</td>
-        <td><span class="type-tag ${m.tipo}">${m.tipo}</span></td>
-        <td>${m.edad}</td>
+        <td>${m.tipo}</td>
+        <td>${edadReal(m)}</td>
         <td>${badge(m.asistencia)}</td>
         <td>${m.intolerancias || "—"}</td>
         <td>${m.menuInfantil === "si" ? "Sí" : "No"}</td>
@@ -106,7 +101,7 @@ function badge(a) {
   return "";
 }
 
-/* Filtros */
+/* Filtros + búsqueda global */
 function applyFilters() {
   const search = document.getElementById("search").value.toLowerCase();
   const filter = document.getElementById("filter").value;
@@ -156,7 +151,7 @@ function initSorting() {
 /* Export CSV */
 function exportToCsv() {
   const rows = [];
-  rows.push("id;vinculadoA;tipo;nombre;apellidos;asistencia;edad;intolerancias;mensaje;menuInfantil");
+  rows.push("id;vinculadoA;tipo;nombre;apellidos;asistencia;edadReal;intolerancias;mensaje;menuInfantil");
 
   ALL_ROWS.forEach(r => {
     rows.push([
@@ -166,7 +161,7 @@ function exportToCsv() {
       r.nombre,
       r.apellidos,
       r.asistencia,
-      r.edad,
+      edadReal(r),
       r.intolerancias || "",
       r.mensaje || "",
       r.menuInfantil || ""

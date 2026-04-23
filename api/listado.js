@@ -34,20 +34,39 @@ export default async function handler(req, res) {
       });
     }
 
-    // NUEVO: Adaptamos cada fila al modelo del admin
-    const rows = data.map((r) => ({
-      id: r[0] || "",
-      vinculadoA: r[1] || "",
-      tipo: r[2] || "",
-      nombre: r[3] || "",
-      apellidos: r[4] || "",
-      asistencia: r[5] || "",
-      edad: r[6] || "",
-      intolerancias: r[7] || "",
-      mensaje: r[8] || "",
-      menuInfantil: r[9] || "",
-      timestamp: r[10] || "",
-    }));
+    // Mapeo de columnas EXACTO según tu Apps Script:
+    // id, vinculadoA, tipo, nombre, apellidos, asistencia,
+    // edad, intolerancias, mensaje, menuInfantil, timestamp
+
+    const rows = data.map((r) => {
+      const obj = {
+        id: r[0],
+        vinculadoA: r[1] || "",
+        tipo: r[2] || "",
+        nombre: r[3] || "",
+        apellidos: r[4] || "",
+        asistencia: r[5] || "",
+        edad: r[6] || "",
+        intolerancias: r[7] || "",
+        mensaje: r[8] || "",
+        menuInfantil: r[9] || "",
+        timestamp: r[10] || "",
+      };
+
+      // Cálculo de edad real (para admin)
+      // Niño con menú infantil → Niño
+      // Niño sin menú infantil → Adulto (niño)
+      // Adulto → Adulto
+      if (obj.menuInfantil === "si") {
+        obj.edadReal = "Niño";
+      } else if (obj.tipo === "niño" && obj.menuInfantil === "no") {
+        obj.edadReal = "Adulto (niño)";
+      } else {
+        obj.edadReal = "Adulto";
+      }
+
+      return obj;
+    });
 
     return res.status(200).json({ rows });
 

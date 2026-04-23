@@ -1,7 +1,7 @@
 /* ENDPOINT */
 const RSVP_ENDPOINT = "/api/rsvp";
 
-/* Mostrar/ocultar acompañante (radio “¿Llevarás acompañante?”) */
+/* Mostrar/ocultar acompañante */
 (function initAcompananteToggle() {
   const radios = document.querySelectorAll('input[name="acompanante"]');
   const group = document.getElementById("grupoAcompanante");
@@ -15,7 +15,7 @@ const RSVP_ENDPOINT = "/api/rsvp";
   update();
 })();
 
-/* Mostrar/ocultar niños (radio “¿Llevarás niños?”) */
+/* Mostrar/ocultar niños */
 (function initNinosToggle() {
   const radios = document.querySelectorAll("input[name='ninos']");
   const grupo = document.getElementById("grupoNinos");
@@ -29,7 +29,42 @@ const RSVP_ENDPOINT = "/api/rsvp";
   update();
 })();
 
-/* Generar campos para niños (tarjetas con animación) */
+/* Ocultar acompañante y niños si NO asiste */
+(function initAsistenciaToggle() {
+  const radios = document.querySelectorAll('input[name="asistencia"]');
+  const grupoAcomp = document.getElementById("grupoAcompanante");
+  const grupoNinos = document.getElementById("grupoNinos");
+
+  function update() {
+    const asistencia = document.querySelector('input[name="asistencia"]:checked')?.value;
+
+    if (asistencia === "no") {
+      grupoAcomp.style.display = "none";
+      grupoNinos.style.display = "none";
+
+      // Reset acompañante
+      document.querySelector('input[name="acompanante"][value="no"]').checked = true;
+
+      // Reset niños
+      document.querySelector('input[name="ninos"][value="no"]').checked = true;
+      document.getElementById("cantidadNinos").value = "";
+      document.getElementById("listaNinos").innerHTML = "";
+      return;
+    }
+
+    // Si SÍ asiste → mostrar según radios
+    const acomp = document.querySelector('input[name="acompanante"]:checked')?.value;
+    grupoAcomp.style.display = acomp === "si" ? "block" : "none";
+
+    const ninos = document.querySelector('input[name="ninos"]:checked')?.value;
+    grupoNinos.style.display = ninos === "si" ? "block" : "none";
+  }
+
+  radios.forEach(r => r.addEventListener("change", update));
+  update();
+})();
+
+/* Generar tarjetas de niños */
 document.getElementById("cantidadNinos").addEventListener("input", () => {
   const n = parseInt(document.getElementById("cantidadNinos").value || 0);
   const cont = document.getElementById("listaNinos");
@@ -71,49 +106,11 @@ document.getElementById("cantidadNinos").addEventListener("input", () => {
 
     cont.appendChild(card);
 
-    // Animación suave
     requestAnimationFrame(() => {
       card.classList.add("visible");
     });
   }
 });
-
-/* Ocultar acompañante y niños si NO asiste */
-(function initAsistenciaToggle() {
-  const radios = document.querySelectorAll('input[name="asistencia"]');
-  const grupoAcomp = document.getElementById("grupoAcompanante");
-  const grupoNinos = document.getElementById("grupoNinos");
-
-  function update() {
-    const val = document.querySelector('input[name="asistencia"]:checked')?.value;
-
-    if (val === "no") {
-      // Ocultar bloques
-      grupoAcomp.style.display = "none";
-      grupoNinos.style.display = "none";
-
-      // Reset acompañante
-      const acompNo = document.querySelector('input[name="acompanante"][value="no"]');
-      if (acompNo) acompNo.checked = true;
-
-      // Reset niños
-      const ninosNo = document.querySelector('input[name="ninos"][value="no"]');
-      if (ninosNo) ninosNo.checked = true;
-      document.getElementById("cantidadNinos").value = "";
-      document.getElementById("listaNinos").innerHTML = "";
-    } else {
-      // Mostrar bloques (si procede)
-      const acompSel = document.querySelector('input[name="acompanante"]:checked');
-      grupoAcomp.style.display = acompSel?.value === "si" ? "block" : "none";
-
-      const ninosSel = document.querySelector('input[name="ninos"]:checked');
-      grupoNinos.style.display = ninosSel?.value === "si" ? "block" : "none";
-    }
-  }
-
-  radios.forEach(r => r.addEventListener("change", update));
-  update();
-})();
 
 /* Modal */
 function openModal() {
@@ -136,11 +133,8 @@ document
     btnText.hidden = on;
     btnLoad.hidden = !on;
 
-    if (on) {
-      form.classList.add("form-disabled");
-    } else {
-      form.classList.remove("form-disabled");
-    }
+    if (on) form.classList.add("form-disabled");
+    else form.classList.remove("form-disabled");
   }
 
   function clearErrors() {
@@ -219,7 +213,7 @@ document
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
       form.reset();
-      document.getElementById("listaNinos").innerHTML = ""; // limpiar niños generados
+      document.getElementById("listaNinos").innerHTML = "";
       openModal();
     } catch (err) {
       console.error("RSVP error:", err);
@@ -255,9 +249,13 @@ document
       navList.classList.remove("open");
     });
   });
+
+  navToggle.addEventListener("click", () => {
+    nav.classList.toggle("open");
+  });
 })();
 
-/* FADE-IN ANIMATIONS (secciones) */
+/* FADE-IN ANIMATIONS */
 (function initFadeIn() {
   const els = document.querySelectorAll(".fade-in");
   const obs = new IntersectionObserver((entries) => {
