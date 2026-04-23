@@ -26,6 +26,7 @@ document
   .addEventListener("click", () => (document.getElementById("modalConfirm").hidden = true));
 
 /* Envío del formulario */
+
 (function initRsvpForm() {
   const form = document.getElementById("rsvpForm");
   const btnText = form.querySelector(".btn-text");
