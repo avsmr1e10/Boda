@@ -613,6 +613,10 @@ a:hover { text-decoration: underline; }
   border-top: 1px solid #ddd5c8;
 }
 
+#listaNinos{
+  margin-top: 1.5rem;
+}
+
 .nino-card {
   border: 1px solid #e5ded3;
   border-radius: 10px;
@@ -638,7 +642,7 @@ a:hover { text-decoration: underline; }
 
 
 .mensaje-card {
-  margin-top: 2rem;
+  margin-top: 1rem;
   padding: 1.2rem 1rem;
   border: 1px solid #e5ded3;
   border-radius: 10px;
@@ -650,4 +654,9 @@ a:hover { text-decoration: underline; }
   color: #6b5e52;
   margin-bottom: .5rem;
   display: block;
+}
+
+.form-disabled {
+  pointer-events: none;
+  opacity: 0.6;
 }

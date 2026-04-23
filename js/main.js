@@ -15,6 +15,93 @@ const RSVP_ENDPOINT = "/api/rsvp";
   update();
 })();
 
+/* Mostrar/ocultar niños */
+document.querySelectorAll("input[name='ninos']").forEach(r => {
+  r.addEventListener("change", () => {
+    const grupo = document.getElementById("grupoNinos");
+    grupo.style.display = r.value === "si" ? "block" : "none";
+  });
+});
+
+/* Animación + tarjetas de niños */
+document.getElementById("cantidadNinos").addEventListener("input", () => {
+  const n = parseInt(document.getElementById("cantidadNinos").value || 0);
+  const cont = document.getElementById("listaNinos");
+  cont.innerHTML = "";
+
+  for (let i = 1; i <= n; i++) {
+    const card = document.createElement("div");
+    card.className = "nino-card";
+
+    card.innerHTML = `
+      <h4 class="nino-title">👶 Niño ${i}</h4>
+
+      <div class="form-group">
+        <label>Nombre</label>
+        <input type="text" id="ninoNombre${i}" />
+      </div>
+
+      <div class="form-group">
+        <label>¿Menú infantil?</label>
+        <div class="radio-group">
+          <label class="radio-label">
+            <input type="radio" name="ninoMenu${i}" value="si" />
+            <span class="radio-custom"></span>
+            Sí
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="ninoMenu${i}" value="no" />
+            <span class="radio-custom"></span>
+            No
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Intolerancias</label>
+        <input type="text" id="ninoIntolerancias${i}" />
+      </div>
+    `;
+
+    cont.appendChild(card);
+
+    // Animación suave
+    requestAnimationFrame(() => {
+      card.classList.add("visible");
+    });
+  }
+});
+
+/* Ocultar todo si NO asiste */
+(function initAsistenciaToggle() {
+  const radios = document.querySelectorAll('input[name="asistencia"]');
+  const grupoAcomp = document.getElementById("grupoAcompanante");
+  const grupoNinos = document.getElementById("grupoNinos");
+
+  function update() {
+    const val = document.querySelector('input[name="asistencia"]:checked')?.value;
+
+    if (val === "no") {
+      grupoAcomp.style.display = "none";
+      grupoNinos.style.display = "none";
+
+      // Reset acompañante
+      document.querySelector('input[name="acompanante"][value="no"]').checked = true;
+
+      // Reset niños
+      document.querySelector('input[name="ninos"][value="no"]').checked = true;
+      document.getElementById("cantidadNinos").value = "";
+      document.getElementById("listaNinos").innerHTML = "";
+    } else {
+      grupoAcomp.style.display = "";
+      grupoNinos.style.display = "";
+    }
+  }
+
+  radios.forEach(r => r.addEventListener("change", update));
+  update();
+})();
+
 /* Modal */
 function openModal() {
   document.getElementById("modalConfirm").hidden = false;
@@ -35,6 +122,12 @@ document
     submitBtn.disabled = on;
     btnText.hidden = on;
     btnLoad.hidden = !on;
+
+    if (on) {
+      form.classList.add("form-disabled");
+    } else {
+      form.classList.remove("form-disabled");
+    }
   }
 
   function clearErrors() {
@@ -84,8 +177,7 @@ document
       apellidosAcompanante: document.getElementById("apellidosAcompanante").value.trim(),
       intoleranciasInvitado: document.getElementById("intoleranciasInvitado").value.trim(),
       intoleranciasAcompanante: document.getElementById("intoleranciasAcompanante").value.trim(),
-      mensaje: document.getElementById("mensaje").value.trim(),
-
+      mensaje: document.getElementById("mensaje")?.value.trim() || "",
       ninos: document.querySelector('input[name="ninos"]:checked')?.value || "no",
       listaNinos: []
     };
@@ -114,6 +206,7 @@ document
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
       form.reset();
+      document.getElementById("listaNinos").innerHTML = ""; // limpiar niños
       openModal();
     } catch (err) {
       console.error("RSVP error:", err);
@@ -123,149 +216,3 @@ document
     }
   });
 })();
-
-/* NAV SCROLL */
-(function initNavScroll() {
-  const nav = document.getElementById("nav");
-  window.addEventListener("scroll", () => {
-    if (window.scrollY > 20) nav.classList.add("scrolled");
-    else nav.classList.remove("scrolled");
-  });
-})();
-
-/* NAV TOGGLE (MÓVIL) */
-(function initNavToggle() {
-  const navToggle = document.getElementById("navToggle");
-  const navList = document.querySelector(".nav ul");
-
-  navToggle.addEventListener("click", () => {
-    navToggle.classList.toggle("open");
-    navList.classList.toggle("open");
-  });
-
-  navList.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      navToggle.classList.remove("open");
-      navList.classList.remove("open");
-    });
-  });
-})();
-
-/* FADE-IN ANIMATIONS */
-(function initFadeIn() {
-  const els = document.querySelectorAll(".fade-in");
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) e.target.classList.add("visible");
-    });
-  }, { threshold: 0.2 });
-
-  els.forEach((el) => obs.observe(el));
-})();
-
-/* TIMELINE ANIMATION */
-(function initTimelineAnimation() {
-  const items = document.querySelectorAll(".timeline-item");
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) e.target.classList.add("visible");
-    });
-  }, { threshold: 0.2 });
-
-  items.forEach((item) => obs.observe(item));
-})();
-
-/* COUNTDOWN HERO */
-(function initCountdown() {
-  const el = document.getElementById("countdown");
-  if (!el) return;
-
-  const target = new Date("2027-09-04T18:00:00");
-
-  function update() {
-    const now = new Date();
-    let diff = target - now;
-
-    if (diff <= 0) {
-      el.textContent = "¡Hoy es el gran día!";
-      clearInterval(timer);
-      return;
-    }
-
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    diff -= days * 1000 * 60 * 60 * 24;
-    const hours = Math.floor(diff / (1000 * 60 * 60));
-    diff -= hours * 1000 * 60 * 60;
-    const minutes = Math.floor(diff / (1000 * 60));
-
-    el.textContent = `${days} días · ${hours} h · ${minutes} min`;
-  }
-
-  update();
-  const timer = setInterval(update, 60000);
-})();
-
-// Mostrar/ocultar acompañante
-document.querySelectorAll("input[name='acompanante']").forEach(r => {
-  r.addEventListener("change", () => {
-    document.getElementById("grupoAcompanante").style.display =
-      r.value === "si" ? "block" : "none";
-  });
-});
-
-// Mostrar/ocultar niños
-document.querySelectorAll("input[name='ninos']").forEach(r => {
-  r.addEventListener("change", () => {
-    const grupo = document.getElementById("grupoNinos");
-    grupo.style.display = r.value === "si" ? "block" : "none";
-  });
-});
-
-// Generar campos para niños
-document.getElementById("cantidadNinos").addEventListener("input", () => {
-  const n = parseInt(document.getElementById("cantidadNinos").value || 0);
-  const cont = document.getElementById("listaNinos");
-  cont.innerHTML = "";
-
-  for (let i = 1; i <= n; i++) {
-    const card = document.createElement("div");
-    card.className = "nino-card fade-in-nino";
-
-    card.innerHTML = `
-      <h4 class="nino-title">👶 Niño ${i}</h4>
-
-      <div class="form-group">
-        <label>Nombre</label>
-        <input type="text" id="ninoNombre${i}" />
-      </div>
-
-      <div class="form-group">
-        <label>¿Menú infantil?</label>
-        <div class="radio-group">
-          <label class="radio-label">
-            <input type="radio" name="ninoMenu${i}" value="si" />
-            <span class="radio-custom"></span>
-            Sí
-          </label>
-          <label class="radio-label">
-            <input type="radio" name="ninoMenu${i}" value="no" />
-            <span class="radio-custom"></span>
-            No
-          </label>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label>Intolerancias</label>
-        <input type="text" id="ninoIntolerancias${i}" />
-      </div>
-    `;
-
-    cont.appendChild(card);
-
-    // Forzar animación (reflow)
-    void card.offsetWidth;
-    card.classList.add("visible");
-  }
-});
-
