@@ -1,6 +1,4 @@
-/* ═══════════════════════════════════════════════════════════════
-   BASE & TOKENS
-═══════════════════════════════════════════════════════════════ */
+/* BASE & TOKENS */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
@@ -38,16 +36,12 @@ img { display: block; max-width: 100%; height: auto; }
 a   { color: var(--color-accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
-/* ═══════════════════════════════════════════════════════════════
-   TYPOGRAPHY HELPERS
-═══════════════════════════════════════════════════════════════ */
+/* TYPOGRAPHY HELPERS */
 .muted    { color: var(--color-ink-muted); font-size: .9rem; }
 .optional { color: var(--color-ink-muted); font-size: .8rem; font-weight: 400; }
 .link     { font-size: .9rem; letter-spacing: .03em; }
 
-/* ═══════════════════════════════════════════════════════════════
-   BUTTONS
-═══════════════════════════════════════════════════════════════ */
+/* BUTTONS */
 .btn {
   display: inline-block;
   padding: .75rem 2rem;
@@ -89,9 +83,7 @@ a:hover { text-decoration: underline; }
   border-color: var(--color-accent-dk);
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   NAV
-═══════════════════════════════════════════════════════════════ */
+/* NAV */
 .nav {
   position: fixed;
   top: 0; left: 0; right: 0;
@@ -151,13 +143,11 @@ a:hover { text-decoration: underline; }
   width: 24px;
   height: 1.5px;
   background: var(--color-white);
-  transition: background var(--transition);
+  transition: background var(--transition), transform var(--transition), opacity var(--transition);
 }
 .nav.scrolled .nav-toggle span { background: var(--color-ink); }
 
-/* ═══════════════════════════════════════════════════════════════
-   HERO
-═══════════════════════════════════════════════════════════════ */
+/* HERO */
 .hero {
   position: relative;
   height: 100dvh;
@@ -174,10 +164,12 @@ a:hover { text-decoration: underline; }
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom,
-    rgba(20,16,12,.45) 0%,
-    rgba(20,16,12,.55) 60%,
-    rgba(20,16,12,.75) 100%);
+  background: linear-gradient(
+    to bottom,
+    rgba(20,16,12,.25) 0%,
+    rgba(20,16,12,.55) 50%,
+    rgba(20,16,12,.85) 100%
+  );
 }
 
 .hero-content {
@@ -185,6 +177,9 @@ a:hover { text-decoration: underline; }
   z-index: 1;
   max-width: 680px;
   padding: 2rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 1.2s ease forwards;
 }
 
 .hero-eyebrow {
@@ -237,9 +232,14 @@ a:hover { text-decoration: underline; }
   50%       { transform: translateX(-50%) translateY(8px); }
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   SECTIONS
-═══════════════════════════════════════════════════════════════ */
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* SECTIONS */
 .section { padding: 6rem 1.5rem; }
 .section-alt { background: var(--color-surface); }
 
@@ -260,9 +260,7 @@ a:hover { text-decoration: underline; }
   font-size: 1.05rem;
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   INFO GRID
-═══════════════════════════════════════════════════════════════ */
+/* INFO GRID */
 .info-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -316,9 +314,7 @@ a:hover { text-decoration: underline; }
   font-variant-numeric: tabular-nums;
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   TIMELINE
-═══════════════════════════════════════════════════════════════ */
+/* TIMELINE */
 .timeline {
   list-style: none;
   position: relative;
@@ -375,34 +371,7 @@ a:hover { text-decoration: underline; }
   color: var(--color-ink-muted);
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   GALLERY
-═══════════════════════════════════════════════════════════════ */
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: auto;
-  gap: 1rem;
-}
-.gallery-item { border-radius: var(--radius); overflow: hidden; }
-.gallery-item--tall { grid-row: span 2; }
-.gallery-item--wide { grid-column: span 2; }
-
-.gallery-placeholder {
-  width: 100%;
-  height: 260px;
-  background: var(--color-surface);
-  border: 1.5px dashed var(--color-border);
-  border-radius: var(--radius);
-  transition: background var(--transition);
-}
-.gallery-item--tall .gallery-placeholder { height: 100%; min-height: 532px; }
-.gallery-item--wide .gallery-placeholder { height: 260px; }
-.gallery-placeholder:hover { background: var(--color-border); }
-
-/* ═══════════════════════════════════════════════════════════════
-   RSVP FORM
-═══════════════════════════════════════════════════════════════ */
+/* RSVP FORM */
 .rsvp-form { display: flex; flex-direction: column; gap: 1.5rem; }
 
 .form-group { display: flex; flex-direction: column; gap: .5rem; }
@@ -516,9 +485,7 @@ a:hover { text-decoration: underline; }
   display: none !important;
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   FOOTER
-═══════════════════════════════════════════════════════════════ */
+/* FOOTER */
 .footer {
   text-align: center;
   padding: 3rem 1.5rem;
@@ -529,9 +496,7 @@ a:hover { text-decoration: underline; }
 .footer p { margin-bottom: .25rem; }
 .footer-sub { font-style: italic; font-size: .8rem; }
 
-/* ═══════════════════════════════════════════════════════════════
-   RESPONSIVE — TABLET
-═══════════════════════════════════════════════════════════════ */
+/* RESPONSIVE — TABLET */
 @media (max-width: 768px) {
   .nav ul {
     position: fixed;
@@ -554,14 +519,9 @@ a:hover { text-decoration: underline; }
   .nav.scrolled .nav-toggle span { background: var(--color-ink); }
 
   .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-  .gallery-item--tall { grid-row: auto; }
-  .gallery-item--wide { grid-column: auto; }
-  .gallery-placeholder,
-  .gallery-item--tall .gallery-placeholder,
-  .gallery-item--wide .gallery-placeholder { min-height: 200px; height: 200px; }
 }
 
-/*modal de confirmacion*/
+/* MODAL */
 .modal {
   position: fixed;
   inset: 0;
@@ -584,12 +544,20 @@ a:hover { text-decoration: underline; }
   box-shadow: var(--shadow-lg);
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   RESPONSIVE — MOBILE
-═══════════════════════════════════════════════════════════════ */
+/* FADE-IN ANIMATIONS */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE — MOBILE */
 @media (max-width: 480px) {
   .section { padding: 4rem 1rem; }
   .info-grid { grid-template-columns: 1fr; }
   .radio-group { flex-direction: column; }
-  .gallery-grid { grid-template-columns: 1fr; }
 }

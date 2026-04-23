@@ -7,9 +7,7 @@ const RSVP_ENDPOINT = "/api/rsvp";
   const group = document.getElementById("grupoAcompanante");
 
   function update() {
-    const selected = document.querySelector(
-      'input[name="acompanante"]:checked'
-    );
+    const selected = document.querySelector('input[name="acompanante"]:checked');
     group.style.display = selected?.value === "si" ? "" : "none";
   }
 
@@ -26,7 +24,6 @@ document
   .addEventListener("click", () => (document.getElementById("modalConfirm").hidden = true));
 
 /* Envío del formulario */
-
 (function initRsvpForm() {
   const form = document.getElementById("rsvpForm");
   const btnText = form.querySelector(".btn-text");
@@ -110,4 +107,43 @@ document
       setLoading(false);
     }
   });
+})();
+
+/* NAV SCROLL */
+(function initNavScroll() {
+  const nav = document.getElementById("nav");
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 20) nav.classList.add("scrolled");
+    else nav.classList.remove("scrolled");
+  });
+})();
+
+/* NAV TOGGLE (MÓVIL) */
+(function initNavToggle() {
+  const navToggle = document.getElementById("navToggle");
+  const navList = document.querySelector(".nav ul");
+
+  navToggle.addEventListener("click", () => {
+    navToggle.classList.toggle("open");
+    navList.classList.toggle("open");
+  });
+
+  navList.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navToggle.classList.remove("open");
+      navList.classList.remove("open");
+    });
+  });
+})();
+
+/* FADE-IN ANIMATIONS */
+(function initFadeIn() {
+  const els = document.querySelectorAll(".fade-in");
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) e.target.classList.add("visible");
+    });
+  }, { threshold: 0.2 });
+
+  els.forEach((el) => obs.observe(el));
 })();

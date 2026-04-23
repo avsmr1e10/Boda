@@ -13,7 +13,7 @@
   <nav class="nav" id="nav">
     <ul>
       <li><a href="#info">La boda</a></li>
-      <li><a href="#timeline">El día</a></li>
+      <li><a href="#timeline">El gran día</a></li>
       <li><a href="#rsvp" class="nav-cta">Confirmar asistencia</a></li>
     </ul>
     <button class="nav-toggle" id="navToggle" aria-label="Menú">
@@ -38,13 +38,14 @@
   </header>
 
   <!-- INFO -->
-  <section class="section" id="info">
+  <section class="section fade-in" id="info">
     <div class="container">
       <h2 class="section-title">La boda</h2>
       <p class="section-subtitle">Todo lo que necesitas saber</p>
 
       <div class="info-grid">
 
+        <!-- LUGAR + MAPA -->
         <article class="info-card">
           <div class="info-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -53,8 +54,22 @@
           </div>
           <h3>Lugar</h3>
           <p>Finca El Ventorro de Peñaranda<br/>Peñaranda de Bracamonte (Salamanca)</p>
+
+          <div style="margin-top:1rem; border-radius:12px; overflow:hidden;">
+            <!-- Sustituye el src por el iframe real de Google Maps -->
+            <iframe
+              width="100%"
+              height="220"
+              style="border:0;"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="AQUÍ_PONES_EL_IFRAME_DE_GOOGLE_MAPS">
+            </iframe>
+          </div>
         </article>
 
+        <!-- HORARIOS -->
         <article class="info-card">
           <div class="info-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -75,7 +90,7 @@
   </section>
 
   <!-- TIMELINE -->
-  <section class="section section-alt" id="timeline">
+  <section class="section section-alt fade-in" id="timeline">
     <div class="container">
       <h2 class="section-title">El gran día</h2>
       <p class="section-subtitle">Así será nuestra celebración</p>
@@ -110,12 +125,11 @@
   </section>
 
   <!-- RSVP -->
-  <section class="section section-alt" id="rsvp">
+  <section class="section section-alt fade-in" id="rsvp">
     <div class="container container-narrow">
       <h2 class="section-title">Confirma tu asistencia</h2>
       <p class="section-subtitle">Por favor, confirma antes del <strong>1 de agosto de 2027</strong></p>
 
-      <!-- FORMULARIO FINAL -->
       <form class="rsvp-form" id="rsvpForm" novalidate>
 
         <div class="form-group">
