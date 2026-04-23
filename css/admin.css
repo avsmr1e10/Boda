@@ -188,3 +188,12 @@ body {
     padding: .5rem .6rem;
   }
 }
+
+.menu-tag {
+  display: inline-block;
+  padding: .15rem .5rem;
+  border-radius: 6px;
+  font-size: .75rem;
+  background: #fff3b0;
+  color: #7a6a2c;
+}

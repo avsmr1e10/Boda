@@ -18,16 +18,13 @@ function agruparFamilias(rows) {
     const vinc = r.vinculadoA;
 
     if (!vinc) {
-      // Invitado principal
       familias[id] = { principal: r, miembros: [] };
     }
   });
 
   rows.forEach((r) => {
-    if (r.vinculadoA) {
-      if (familias[r.vinculadoA]) {
-        familias[r.vinculadoA].miembros.push(r);
-      }
+    if (r.vinculadoA && familias[r.vinculadoA]) {
+      familias[r.vinculadoA].miembros.push(r);
     }
   });
 
@@ -37,8 +34,17 @@ function agruparFamilias(rows) {
 /* Estadísticas */
 function updateStats(rows) {
   const total = rows.length;
-  const adultos = rows.filter(r => r.edad === "adulto").length;
-  const ninos = rows.filter(r => r.edad === "niño").length;
+
+  // Niño con menú infantil = niño
+  // Niño sin menú infantil = adulto
+  const adultos = rows.filter(r =>
+    r.edad === "adulto" || (r.tipo === "niño" && r.menuInfantil === "no")
+  ).length;
+
+  const ninos = rows.filter(r =>
+    r.tipo === "niño" && r.menuInfantil === "si"
+  ).length;
+
   const si = rows.filter(r => r.asistencia === "si").length;
   const no = rows.filter(r => r.asistencia === "no").length;
 
@@ -55,7 +61,7 @@ function renderTable(familias) {
   tbody.innerHTML = "";
 
   if (familias.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="6" class="loading">No hay resultados</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7" class="loading">No hay resultados</td></tr>`;
     return;
   }
 
@@ -71,6 +77,7 @@ function renderTable(familias) {
       <td>${p.edad}</td>
       <td>${badge(p.asistencia)}</td>
       <td>${p.intolerancias || "—"}</td>
+      <td>—</td>
       <td>${p.mensaje || "—"}</td>
     `;
     tbody.appendChild(trP);
@@ -85,6 +92,7 @@ function renderTable(familias) {
         <td>${m.edad}</td>
         <td>${badge(m.asistencia)}</td>
         <td>${m.intolerancias || "—"}</td>
+        <td>${m.menuInfantil === "si" ? "Sí" : "No"}</td>
         <td>—</td>
       `;
       tbody.appendChild(tr);
@@ -148,7 +156,7 @@ function initSorting() {
 /* Export CSV */
 function exportToCsv() {
   const rows = [];
-  rows.push("id;vinculadoA;tipo;nombre;apellidos;asistencia;edad;intolerancias;mensaje");
+  rows.push("id;vinculadoA;tipo;nombre;apellidos;asistencia;edad;intolerancias;mensaje;menuInfantil");
 
   ALL_ROWS.forEach(r => {
     rows.push([
@@ -160,7 +168,8 @@ function exportToCsv() {
       r.asistencia,
       r.edad,
       r.intolerancias || "",
-      r.mensaje || ""
+      r.mensaje || "",
+      r.menuInfantil || ""
     ].join(";"));
   });
 

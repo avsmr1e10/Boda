@@ -34,17 +34,19 @@ export default async function handler(req, res) {
       });
     }
 
+    // NUEVO: Adaptamos cada fila al modelo del admin
     const rows = data.map((r) => ({
-      fecha: r.fecha || "",
-      nombre: r.nombre || "",
-      apellidos: r.apellidos || "",
-      asistencia: r.asistencia || "",
-      acompanante: r.acompanante || "",
-      nombreAcompanante: r.nombreAcompanante || "",
-      apellidosAcompanante: r.apellidosAcompanante || "",
-      intoleranciasInvitado: r.intoleranciasInvitado || "",
-      intoleranciasAcompanante: r.intoleranciasAcompanante || "",
-      mensaje: r.mensaje || "",
+      id: r[0] || "",
+      vinculadoA: r[1] || "",
+      tipo: r[2] || "",
+      nombre: r[3] || "",
+      apellidos: r[4] || "",
+      asistencia: r[5] || "",
+      edad: r[6] || "",
+      intolerancias: r[7] || "",
+      mensaje: r[8] || "",
+      menuInfantil: r[9] || "",
+      timestamp: r[10] || "",
     }));
 
     return res.status(200).json({ rows });

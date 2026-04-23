@@ -86,24 +86,21 @@ document
       intoleranciasAcompanante: document.getElementById("intoleranciasAcompanante").value.trim(),
       mensaje: document.getElementById("mensaje").value.trim(),
 
-      // NUEVO:
       ninos: document.querySelector('input[name="ninos"]:checked')?.value || "no",
       listaNinos: []
     };
 
-    // Si hay niños, los añadimos
     if (data.ninos === "si") {
       const cantidad = parseInt(document.getElementById("cantidadNinos").value || 0);
 
       for (let i = 1; i <= cantidad; i++) {
         data.listaNinos.push({
           nombre: document.getElementById(`ninoNombre${i}`).value.trim(),
-          apellidos: document.getElementById(`ninoApellidos${i}`).value.trim(),
+          menuInfantil: document.querySelector(`input[name="ninoMenu${i}"]:checked`)?.value || "no",
           intolerancias: document.getElementById(`ninoIntolerancias${i}`).value.trim()
         });
       }
     }
-
 
     setLoading(true);
 
@@ -236,14 +233,28 @@ document.getElementById("cantidadNinos").addEventListener("input", () => {
         <label>Nombre del niño ${i}</label>
         <input type="text" id="ninoNombre${i}" />
       </div>
+
       <div class="form-group">
-        <label>Apellidos del niño ${i}</label>
-        <input type="text" id="ninoApellidos${i}" />
+        <label>¿Menú infantil?</label>
+        <div class="radio-group">
+          <label class="radio-label">
+            <input type="radio" name="ninoMenu${i}" value="si" />
+            <span class="radio-custom"></span>
+            Sí
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="ninoMenu${i}" value="no" />
+            <span class="radio-custom"></span>
+            No
+          </label>
+        </div>
       </div>
+
       <div class="form-group">
         <label>Intolerancias del niño ${i}</label>
         <input type="text" id="ninoIntolerancias${i}" />
       </div>
+
       <hr>
     `;
   }
