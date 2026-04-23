@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Boda de Juan José y Miriam — 4 de septiembre de 2027" />
+  <title>Juan José & Miriam — 4 · IX · 2027</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <ul>
+      <li><a href="#info">La boda</a></li>
+      <li><a href="#timeline">El día</a></li>
+      <li><a href="#rsvp" class="nav-cta">Confirmar asistencia</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Nos casamos</p>
+      <h1 class="hero-names">Juan José<span>&amp;</span>Miriam</h1>
+      <p class="hero-date">4 · IX · 2027</p>
+      <a href="#rsvp" class="btn btn-outline">Confirmar asistencia</a>
+    </div>
+    <a href="#info" class="hero-scroll" aria-label="Desplazar hacia abajo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+    </a>
+  </header>
+
+  <!-- INFO -->
+  <section class="section" id="info">
+    <div class="container">
+      <h2 class="section-title">La boda</h2>
+      <p class="section-subtitle">Todo lo que necesitas saber</p>
+
+      <div class="info-grid">
+
+        <article class="info-card">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/>
+            </svg>
+          </div>
+          <h3>Lugar</h3>
+          <p>Finca El Ventorro de Peñaranda<br/>Peñaranda de Bracamonte (Salamanca)</p>
+        </article>
+
+        <article class="info-card">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+            </svg>
+          </div>
+          <h3>Horarios</h3>
+          <ul class="schedule-list">
+            <li><span>18:00</span> Ceremonia</li>
+            <li><span>19:00</span> Cóctel</li>
+            <li><span>21:00</span> Cena</li>
+            <li><span>00:00</span> Fiesta</li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="section section-alt" id="timeline">
+    <div class="container">
+      <h2 class="section-title">El gran día</h2>
+      <p class="section-subtitle">Así será nuestra celebración</p>
+
+      <ol class="timeline">
+        <li class="timeline-item">
+          <div class="timeline-dot"></div>
+          <time>18:00</time>
+          <h4>Ceremonia</h4>
+          <p>En los jardines de la finca.</p>
+        </li>
+        <li class="timeline-item">
+          <div class="timeline-dot"></div>
+          <time>19:00</time>
+          <h4>Cóctel</h4>
+          <p>Brindis y aperitivos.</p>
+        </li>
+        <li class="timeline-item">
+          <div class="timeline-dot"></div>
+          <time>21:00</time>
+          <h4>Cena</h4>
+          <p>Banquete en el salón principal.</p>
+        </li>
+        <li class="timeline-item">
+          <div class="timeline-dot"></div>
+          <time>00:00</time>
+          <h4>Fiesta</h4>
+          <p>¡A bailar toda la noche!</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section class="section section-alt" id="rsvp">
+    <div class="container container-narrow">
+      <h2 class="section-title">Confirma tu asistencia</h2>
+      <p class="section-subtitle">Por favor, confirma antes del <strong>1 de agosto de 2027</strong></p>
+
+      <!-- FORMULARIO FINAL -->
+      <form class="rsvp-form" id="rsvpForm" novalidate>
+
+        <div class="form-group">
+          <label for="nombre">Nombre *</label>
+          <input type="text" id="nombre" required />
+          <span class="field-error" id="errorNombre"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="apellidos">Apellidos *</label>
+          <input type="text" id="apellidos" required />
+          <span class="field-error" id="errorApellidos"></span>
+        </div>
+
+        <div class="form-group">
+          <label>¿Asistirás? *</label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="asistencia" value="si" />
+              <span class="radio-custom"></span>
+              Sí
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="asistencia" value="no" />
+              <span class="radio-custom"></span>
+              No
+            </label>
+          </div>
+          <span class="field-error" id="errorAsistencia"></span>
+        </div>
+
+        <div class="form-group">
+          <label>¿Llevarás acompañante?</label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="acompanante" value="si" />
+              <span class="radio-custom"></span>
+              Sí
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="acompanante" value="no" checked />
+              <span class="radio-custom"></span>
+              No
+            </label>
+          </div>
+        </div>
+
+        <div id="grupoAcompanante" style="display:none;">
+          <div class="form-group">
+            <label for="nombreAcompanante">Nombre acompañante</label>
+            <input type="text" id="nombreAcompanante" />
+          </div>
+
+          <div class="form-group">
+            <label for="apellidosAcompanante">Apellidos acompañante</label>
+            <input type="text" id="apellidosAcompanante" />
+          </div>
+
+          <div class="form-group">
+            <label for="intoleranciasAcompanante">Intolerancias acompañante</label>
+            <input type="text" id="intoleranciasAcompanante" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="intoleranciasInvitado">Intolerancias del invitado</label>
+          <input type="text" id="intoleranciasInvitado" />
+        </div>
+
+        <div class="form-group">
+          <label for="mensaje">Mensaje para los novios (opcional)</label>
+          <textarea id="mensaje" rows="4"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="submitBtn">
+          <span class="btn-text">Enviar confirmación</span>
+          <span class="btn-loading" hidden>Enviando…</span>
+        </button>
+
+        <div class="form-error-msg" id="formErrorMsg" hidden>
+          <p>Ha habido un problema al enviar. Inténtalo de nuevo.</p>
+        </div>
+
+      </form>
+    </div>
+  </section>
+
+  <!-- MODAL -->
+  <div id="modalConfirm" class="modal" hidden>
+    <div class="modal-content">
+      <h3>¡Gracias por confirmar!</h3>
+      <p>Tu asistencia ha sido registrada correctamente.</p>
+      <button id="closeModal" class="btn btn-primary">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>Juan José & Miriam · 4 de septiembre de 2027</p>
+    <p class="footer-sub">Os esperamos con todo nuestro cariño</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
