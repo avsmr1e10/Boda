@@ -575,12 +575,12 @@ a:hover { text-decoration: underline; }
 /* RESPONSIVE — MOBILE */
 @media (max-width: 480px) {
   .section { padding: 4rem 1rem; }
+}
 
-  .nav.open,
-  .nav ul.open {
-    background: rgba(250,249,247,.97) !important;
-    backdrop-filter: blur(8px);
-  }
+.nav.open,
+.nav ul.open {
+  background: rgba(250,249,247,.97) !important;
+  backdrop-filter: blur(8px);
 }
 
 .info-photo {
