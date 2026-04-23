@@ -607,3 +607,8 @@ a:hover { text-decoration: underline; }
   gap: .5rem;
   margin-top: .75rem;
 }
+
+#rsvp {
+  background: #f7f3ec;
+  border-top: 1px solid #ddd5c8;
+}
