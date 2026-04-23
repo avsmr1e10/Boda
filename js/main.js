@@ -228,9 +228,14 @@ document.getElementById("cantidadNinos").addEventListener("input", () => {
   cont.innerHTML = "";
 
   for (let i = 1; i <= n; i++) {
-    cont.innerHTML += `
+    const card = document.createElement("div");
+    card.className = "nino-card fade-in-nino";
+
+    card.innerHTML = `
+      <h4 class="nino-title">👶 Niño ${i}</h4>
+
       <div class="form-group">
-        <label>Nombre del niño ${i}</label>
+        <label>Nombre</label>
         <input type="text" id="ninoNombre${i}" />
       </div>
 
@@ -251,11 +256,16 @@ document.getElementById("cantidadNinos").addEventListener("input", () => {
       </div>
 
       <div class="form-group">
-        <label>Intolerancias del niño ${i}</label>
+        <label>Intolerancias</label>
         <input type="text" id="ninoIntolerancias${i}" />
       </div>
-
-      <hr>
     `;
+
+    cont.appendChild(card);
+
+    // Forzar animación (reflow)
+    void card.offsetWidth;
+    card.classList.add("visible");
   }
 });
+

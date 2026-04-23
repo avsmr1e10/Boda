@@ -612,3 +612,42 @@ a:hover { text-decoration: underline; }
   background: #f7f3ec;
   border-top: 1px solid #ddd5c8;
 }
+
+.nino-card {
+  border: 1px solid #e5ded3;
+  border-radius: 10px;
+  padding: 1.2rem 1rem;
+  margin-bottom: 1.5rem;
+  background: #faf8f5;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .4s ease, transform .4s ease;
+}
+
+.nino-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.nino-title {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #6b5e52;
+}
+
+
+.mensaje-card {
+  margin-top: 2rem;
+  padding: 1.2rem 1rem;
+  border: 1px solid #e5ded3;
+  border-radius: 10px;
+  background: #faf8f5;
+}
+
+.mensaje-title {
+  font-weight: 600;
+  color: #6b5e52;
+  margin-bottom: .5rem;
+  display: block;
+}
