@@ -1,3 +1,5 @@
+document.addEventListener("DOMContentLoaded", () => {
+
 /* ENDPOINT */
 const RSVP_ENDPOINT = "/api/rsvp";
 
@@ -65,7 +67,6 @@ document.getElementById("cantidadNinos").addEventListener("input", () => {
 
     cont.appendChild(card);
 
-    // Animación suave
     requestAnimationFrame(() => {
       card.classList.add("visible");
     });
@@ -85,11 +86,9 @@ document.getElementById("cantidadNinos").addEventListener("input", () => {
       grupoAcomp.style.display = "none";
       grupoNinos.style.display = "none";
 
-      // Reset acompañante
       document.querySelector('input[name="acompanante"][value="no"]').checked = true;
-
-      // Reset niños
       document.querySelector('input[name="ninos"][value="no"]').checked = true;
+
       document.getElementById("cantidadNinos").value = "";
       document.getElementById("listaNinos").innerHTML = "";
     } else {
@@ -123,11 +122,8 @@ document
     btnText.hidden = on;
     btnLoad.hidden = !on;
 
-    if (on) {
-      form.classList.add("form-disabled");
-    } else {
-      form.classList.remove("form-disabled");
-    }
+    if (on) form.classList.add("form-disabled");
+    else form.classList.remove("form-disabled");
   }
 
   function clearErrors() {
@@ -206,7 +202,7 @@ document
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
       form.reset();
-      document.getElementById("listaNinos").innerHTML = ""; // limpiar niños
+      document.getElementById("listaNinos").innerHTML = "";
       openModal();
     } catch (err) {
       console.error("RSVP error:", err);
@@ -216,3 +212,5 @@ document
     }
   });
 })();
+
+});
