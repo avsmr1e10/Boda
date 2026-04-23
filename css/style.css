@@ -582,6 +582,17 @@ a:hover { text-decoration: underline; }
   background: rgba(250,249,247,.97) !important;
   backdrop-filter: blur(8px);
 }
+.nav.open .nav-toggle span {
+  background: var(--color-ink) !important;
+}
+
+.nav.open ul {
+  padding-top: 4rem; /* para que no quede pegado al borde */
+}
+
+.nav.open {
+  padding: 0 !important;
+}
 
 .info-photo {
   width: 100%;

@@ -69,7 +69,6 @@ function renderTable(familias) {
     trP.classList.add("family-row");
     trP.innerHTML = `
       <td>${p.nombre} ${p.apellidos}</td>
-      <td>Invitado</td>
       <td>${edadReal(p)}</td>
       <td>${badge(p.asistencia)}</td>
       <td>${p.intolerancias || "—"}</td>
