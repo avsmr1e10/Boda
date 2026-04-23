@@ -512,6 +512,9 @@ a:hover { text-decoration: underline; }
   color: #7b241c;
   border: 1px solid rgba(192,57,43,.2);
 }
+.form-error-msg[hidden] {
+  display: none !important;
+}
 
 /* ═══════════════════════════════════════════════════════════════
    FOOTER
@@ -567,6 +570,9 @@ a:hover { text-decoration: underline; }
   align-items: center;
   justify-content: center;
   z-index: 999;
+}
+.modal[hidden] {
+  display: none !important;
 }
 
 .modal-content {
