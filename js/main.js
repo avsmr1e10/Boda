@@ -1,6 +1,6 @@
 /* ENDPOINT REAL */
 const RSVP_ENDPOINT =
-  "https://script.google.com/macros/s/AKfycbwLGA5sa7oQ9bgFgep9TsukV9J2qylDnSWL_y7M8-DQ6XcvRSfnPxB_4iYUdB8ctjrv_w/exec";
+  "https://script.google.com/macros/s/AKfycbxKZSSuzVhSSuhbn5NuqktOwK1e1IfrWSxC05YBhlbrG0uB3PkR948d9DV7OcY2GsM7NA/exec";
 
 /* Mostrar/ocultar acompañante */
 (function initAcompananteToggle() {
