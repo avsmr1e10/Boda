@@ -558,16 +558,7 @@ a:hover { text-decoration: underline; }
   .gallery-item--wide .gallery-placeholder { min-height: 200px; height: 200px; }
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   RESPONSIVE — MOBILE
-═══════════════════════════════════════════════════════════════ */
-@media (max-width: 480px) {
-  .section { padding: 4rem 1rem; }
-  .info-grid { grid-template-columns: 1fr; }
-  .radio-group { flex-direction: column; }
-  .gallery-grid { grid-template-columns: 1fr; }
-}
-
+/*modal de confirmacion*/
 .modal {
   position: fixed;
   inset: 0;
@@ -585,4 +576,14 @@ a:hover { text-decoration: underline; }
   max-width: 420px;
   text-align: center;
   box-shadow: var(--shadow-lg);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE — MOBILE
+═══════════════════════════════════════════════════════════════ */
+@media (max-width: 480px) {
+  .section { padding: 4rem 1rem; }
+  .info-grid { grid-template-columns: 1fr; }
+  .radio-group { flex-direction: column; }
+  .gallery-grid { grid-template-columns: 1fr; }
 }
