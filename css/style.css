@@ -63,7 +63,6 @@ a:hover { text-decoration: underline; }
   color: var(--color-white);
   border-color: rgba(255,255,255,.6);
   background: rgba(255,255,255,.08);
-  backdrop-filter: blur(4px);
 }
 .btn-outline:hover {
   background: rgba(255,255,255,.18);
@@ -95,8 +94,7 @@ a:hover { text-decoration: underline; }
   transition: background var(--transition), box-shadow var(--transition);
 }
 .nav.scrolled {
-  background: rgba(250,249,247,.95);
-  backdrop-filter: blur(8px);
+  background: rgba(250,249,247,.98);
   box-shadow: 0 1px 0 var(--color-border);
 }
 
@@ -150,7 +148,6 @@ a:hover { text-decoration: underline; }
 /* Estado abierto del menú (X siempre oscura y fondo claro) */
 .nav.open {
   background: rgba(250,249,247,.97);
-  backdrop-filter: blur(8px);
   box-shadow: 0 1px 0 var(--color-border);
 }
 .nav.open .nav-toggle span {
