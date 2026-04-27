@@ -90,12 +90,17 @@ a:hover { text-decoration: underline; }
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.25rem 2rem;
+  height: 72px;          /* ← altura fija */
+  padding: 0 2rem;       /* ← sin padding vertical */
   transition: background var(--transition), box-shadow var(--transition);
 }
+
+
 .nav.scrolled {
   background: rgba(250,249,247,.98);
   box-shadow: 0 1px 0 var(--color-border);
+  height: 72px !important;   /* ← misma altura */
+  padding: 0 2rem !important; /* ← mismo padding */
 }
 
 .nav ul {
@@ -149,7 +154,10 @@ a:hover { text-decoration: underline; }
 .nav.open {
   background: rgba(250,249,247,.97);
   box-shadow: 0 1px 0 var(--color-border);
+  height: 72px !important;     /* ← misma altura */
+  padding: 0 2rem !important;   /* ← mismo padding */
 }
+
 .nav.open .nav-toggle span {
   background: var(--color-ink) !important;
 }
