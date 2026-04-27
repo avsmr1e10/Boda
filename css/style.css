@@ -180,7 +180,7 @@ a:hover { text-decoration: underline; }
 
 @media (max-width: 768px) {
   .hero {
-    min-height: auto;
+    /*min-height: auto;*/
     height: auto;
     padding-top: 4rem;
     padding-bottom: 4rem;
