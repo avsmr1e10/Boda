@@ -578,6 +578,9 @@ a:hover { text-decoration: underline; }
   .nav{
     height: 50px !important;
   }
+  .nav.scrolled{
+    height: 50px !important;
+  }
   .nav ul {
     position: fixed;
     inset: 0;
