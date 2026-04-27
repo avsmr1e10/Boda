@@ -1,6 +1,13 @@
 /* ENDPOINT */
 const RSVP_ENDPOINT = "/api/rsvp";
 
+/* FIX VIEWPORT MOVIL */
+function fixVH() {
+  document.documentElement.style.setProperty('--vh', `${window.innerHeight}px`);
+}
+fixVH();
+window.addEventListener('resize', fixVH);
+
 /* Mostrar/ocultar acompañante */
 (function initAcompananteToggle() {
   const radios = document.querySelectorAll('input[name="acompanante"]');

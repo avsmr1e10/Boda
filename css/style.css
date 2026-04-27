@@ -20,6 +20,8 @@
   --shadow-lg:0 8px 40px rgba(0,0,0,.12);
 
   --transition: 200ms ease;
+
+  --vh: 100%;
 }
 
 html { scroll-behavior: smooth; }
@@ -165,7 +167,7 @@ a:hover { text-decoration: underline; }
 /* HERO */
 .hero {
   position: relative;
-  height: 100dvh;
+  height: calc(var(--vh));
   min-height: 560px;
   display: flex;
   align-items: center;
