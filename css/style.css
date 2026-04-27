@@ -166,7 +166,6 @@ a:hover { text-decoration: underline; }
 
 /* HERO */
 .hero {
-  display: none !important;
   position: relative;
   height: calc(var(--vh));
   min-height: 560px;
