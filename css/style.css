@@ -168,7 +168,8 @@ a:hover { text-decoration: underline; }
 .hero {
   position: static;
   /*height: calc(var(--vh, 100vh));*/
-  min-height: calc(var(--vh));
+  height: 100svh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -180,8 +181,8 @@ a:hover { text-decoration: underline; }
 
 @media (max-width: 768px) {
   .hero {
-    /*min-height: auto;*/
-    height: auto;
+    height: 100svh;
+    min-height: 100svh;
     padding-top: 4rem;
     padding-bottom: 4rem;
   }
