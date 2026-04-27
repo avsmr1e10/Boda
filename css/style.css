@@ -166,7 +166,7 @@ a:hover { text-decoration: underline; }
 
 /* HERO */
 .hero {
-  position: relative;
+  position: static;
   /*height: calc(var(--vh, 100vh));*/
   min-height: calc(var(--vh));
   display: flex;
@@ -175,7 +175,16 @@ a:hover { text-decoration: underline; }
   text-align: center;
   background: #2a2420 url('../img/hero.jpg') center/cover no-repeat;
   color: var(--color-white);
-  overflow: hidden;
+ /* overflow: hidden;*/
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: auto;
+    height: auto;
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
 }
 
 .hero-overlay {
