@@ -8,6 +8,20 @@ function fixVH() {
 fixVH();
 window.addEventListener('resize', fixVH);
 
+let lastVH = 0;
+
+function updateVH() {
+  const vh = window.innerHeight;
+  if (Math.abs(vh - lastVH) > 10) { 
+    document.documentElement.style.setProperty('--vh', `${vh}px`);
+    lastVH = vh;
+  }
+}
+
+updateVH();
+window.addEventListener('resize', updateVH);
+window.addEventListener('scroll', updateVH);
+
 /* Mostrar/ocultar acompañante */
 (function initAcompananteToggle() {
   const radios = document.querySelectorAll('input[name="acompanante"]');
