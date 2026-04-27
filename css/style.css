@@ -575,6 +575,9 @@ a:hover { text-decoration: underline; }
 
 /* RESPONSIVE — TABLET */
 @media (max-width: 768px) {
+  .nav{
+    height: 50px !important;
+  }
   .nav ul {
     position: fixed;
     inset: 0;
@@ -598,6 +601,10 @@ a:hover { text-decoration: underline; }
 
   .info-grid { grid-template-columns: 1fr; }
   .radio-group { flex-direction: column; }
+
+  .foooter{
+    padding: 1rem 1.5rem !important;
+  }
 }
 
 /* RESPONSIVE — MOBILE */
