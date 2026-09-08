@@ -137,7 +137,7 @@ document.getElementById("cantidadNinos").addEventListener("input", () => {
 (function initAddToCalendar() {
   // Evento: 4 sept 2027, 18:00–01:00 (hora de Madrid, CEST = UTC+2 en esa fecha)
   const DTSTART = "20270904T160000Z"; // 18:00 hora de Madrid
-  const DTEND = "20270905T020000Z";   // 01:00 del día siguiente, hora de Madrid
+  const DTEND = "20270904T230000Z";   // 01:00 del día siguiente, hora de Madrid
 
   function pad(n) {
     return String(n).padStart(2, "0");
@@ -328,6 +328,35 @@ document
   });
 })();
 
+/* PARALLAX SUTIL EN EL HERO */
+(function initHeroParallax() {
+  const bg = document.getElementById("heroBg");
+  if (!bg) return;
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (prefersReducedMotion) return;
+
+  let ticking = false;
+
+  function update() {
+    const hero = document.getElementById("hero");
+    const heroHeight = hero ? hero.offsetHeight : window.innerHeight;
+    const scrollY = window.scrollY;
+
+    if (scrollY < heroHeight) {
+      bg.style.transform = `translateY(${scrollY * 0.35}px)`;
+    }
+    ticking = false;
+  }
+
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      requestAnimationFrame(update);
+      ticking = true;
+    }
+  }, { passive: true });
+})();
+
 /* FADE-IN ANIMATIONS */
 (function initFadeIn() {
   const els = document.querySelectorAll(".fade-in");
@@ -340,7 +369,7 @@ document
   els.forEach((el) => obs.observe(el));
 })();
 
-/* TIMELINE ANIMATION */
+/* TIMELINE ANIMATION + línea de progreso dorada */
 (function initTimelineAnimation() {
   const items = document.querySelectorAll(".timeline-item");
   const obs = new IntersectionObserver((entries) => {
@@ -350,6 +379,40 @@ document
   }, { threshold: 0.2 });
 
   items.forEach((item) => obs.observe(item));
+
+  const timeline = document.getElementById("timeline");
+  if (!timeline) return;
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (prefersReducedMotion) return;
+
+  let ticking = false;
+
+  function updateProgress() {
+    const rect = timeline.getBoundingClientRect();
+    const viewportH = window.innerHeight;
+
+    // 0 cuando la timeline empieza a entrar por abajo del viewport,
+    // 1 cuando termina de salir por arriba
+    const total = rect.height + viewportH;
+    const recorrido = viewportH - rect.top;
+    const pct = Math.min(1, Math.max(0, recorrido / total));
+
+    const insetPx = 16; // .5rem arriba + .5rem abajo, a 16px de raíz
+    const lineHeight = Math.max(0, rect.height - insetPx);
+
+    timeline.style.setProperty("--timeline-progress-h", `${pct * lineHeight}px`);
+    ticking = false;
+  }
+
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      requestAnimationFrame(updateProgress);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  updateProgress();
 })();
 
 /* COUNTDOWN HERO */

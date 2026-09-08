@@ -5,6 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Boda de Juan José y Miriam — 4 de septiembre de 2027" />
   <title>Juan José & Miriam — 4 · IX · 2027</title>
+
+  <link rel="icon" href="/img/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16.png" />
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Juan José & Miriam — 4 de septiembre de 2027" />
+  <meta property="og:description" content="Acompáñanos en nuestra boda. Toda la información y confirmación de asistencia aquí." />
+  <meta property="og:image" content="/img/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Juan José & Miriam — 4 de septiembre de 2027" />
+  <meta name="twitter:image" content="/img/og-image.png" />
+
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -23,6 +39,7 @@
 
   <!-- HERO -->
   <header class="hero" id="hero">
+    <div class="hero-bg" id="heroBg"></div>
     <div class="hero-overlay"></div>
     <div class="hero-content">
       <p class="hero-eyebrow">Nos casamos</p>
@@ -31,7 +48,7 @@
       <p class="hero-countdown" id="countdown"></p>
       <div class="hero-actions">
         <a href="#rsvp" class="btn btn-outline">Confirmar asistencia</a>
-        <button type="button" id="addToCalendarBtn" class="btn btn-outline">📅 Añadir al calendario</button>
+        <!--<button type="button" id="addToCalendarBtn" class="btn btn-outline">📅 Añadir al calendario</button> -->
       </div>
     </div>
     <a href="#info" class="hero-scroll" aria-label="Desplazar hacia abajo">
@@ -112,7 +129,7 @@
       <h2 class="section-title">El gran día</h2>
       <p class="section-subtitle">Así será nuestra celebración</p>
 
-      <ol class="timeline">
+      <ol class="timeline" id="timeline">
         <li class="timeline-item">
           <div class="timeline-dot"></div>
           <time>18:00</time>
