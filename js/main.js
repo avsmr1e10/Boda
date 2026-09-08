@@ -133,6 +133,58 @@ document.getElementById("cantidadNinos").addEventListener("input", () => {
   }
 });
 
+/* Añadir al calendario (.ics) */
+(function initAddToCalendar() {
+  // Evento: 4 sept 2027, 18:00–01:00 (hora de Madrid, CEST = UTC+2 en esa fecha)
+  const DTSTART = "20270904T160000Z"; // 18:00 hora de Madrid
+  const DTEND = "20270905T020000Z";   // 01:00 del día siguiente, hora de Madrid
+
+  function pad(n) {
+    return String(n).padStart(2, "0");
+  }
+
+  function nowStamp() {
+    const d = new Date();
+    return `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}${pad(d.getUTCSeconds())}Z`;
+  }
+
+  function generarICS() {
+    const lineas = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Boda Juan Jose y Miriam//ES",
+      "CALSCALE:GREGORIAN",
+      "BEGIN:VEVENT",
+      "UID:boda-juanjose-miriam-2027@rsvp.web",
+      `DTSTAMP:${nowStamp()}`,
+      `DTSTART:${DTSTART}`,
+      `DTEND:${DTEND}`,
+      "SUMMARY:Boda de Juan José & Miriam",
+      "LOCATION:Finca El Ventorro de Peñaranda\\, Peñaranda de Bracamonte (Salamanca)",
+      "DESCRIPTION:Ceremonia a las 18:00 en la Iglesia de San Andrés Apóstol (Rasueros)\\, seguida de cóctel\\, cena y fiesta en Finca El Ventorro.",
+      "END:VEVENT",
+      "END:VCALENDAR",
+    ];
+    return lineas.join("\r\n");
+  }
+
+  function descargarICS() {
+    const blob = new Blob([generarICS()], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "boda-juanjose-miriam.ics";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  [document.getElementById("addToCalendarBtn"), document.getElementById("addToCalendarModalBtn")]
+    .filter(Boolean)
+    .forEach((btn) => btn.addEventListener("click", descargarICS));
+})();
+
 /* Modal */
 function openModal() {
   document.getElementById("modalConfirm").hidden = false;

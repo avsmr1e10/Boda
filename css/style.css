@@ -84,6 +84,16 @@ a:hover { text-decoration: underline; }
   border-color: var(--color-accent-dk);
 }
 
+/* Permite que un <button> use el mismo look que los <a class="btn"> */
+button.btn { font-family: inherit; background: none; }
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  justify-content: center;
+}
+
 /* NAV */
 .nav {
   position: fixed;
@@ -560,6 +570,22 @@ a:hover { text-decoration: underline; }
   max-width: 420px;
   text-align: center;
   box-shadow: var(--shadow-lg);
+}
+
+.modal-content .btn {
+  margin: .4rem .25rem 0;
+  width: auto;
+}
+
+/* Variante de .btn-outline legible sobre fondo claro (el modal es blanco,
+   la versión original está pensada para el Hero, que es oscuro) */
+.modal-content .btn-outline {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+  background: transparent;
+}
+.modal-content .btn-outline:hover {
+  background: rgba(0,0,0,.05);
 }
 
 /* FADE-IN ANIMATIONS */

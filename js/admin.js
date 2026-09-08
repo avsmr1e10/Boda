@@ -52,6 +52,18 @@ function updateStats(rows) {
   document.getElementById("statNo").textContent = no;
 }
 
+/* Escapa texto antes de insertarlo en innerHTML, para evitar XSS con
+   datos que vienen de los propios invitados (nombre, mensaje, etc.) */
+function escapeHtml(str) {
+  if (str === null || str === undefined) return "";
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
 /* Render tabla */
 function renderTable(familias) {
   const tbody = document.getElementById("tableBody");
@@ -100,22 +112,27 @@ function badge(a) {
 /* Filtros + búsqueda global */
 function applyFilters() {
   const search = document.getElementById("search").value.toLowerCase();
-  const filter = document.getElementById("filter").value;
+  const filterValue = document.getElementById("filter").value;
 
-  let rows = [...ALL_ROWS];
+  // Agrupamos siempre sobre TODAS las filas, nunca sobre un subconjunto ya
+  // filtrado, o se rompe la relación familia -> hijos (el principal podía
+  // quedar excluido y el hijo se perdía sin mostrarse en ningún sitio).
+  const familiasCompletas = agruparFamilias(ALL_ROWS);
 
-  if (search) {
-    rows = rows.filter(r =>
-      (r.nombre + " " + r.apellidos).toLowerCase().includes(search)
+  const familiasFiltradas = familiasCompletas.filter((f) => {
+    const personas = [f.principal, ...f.miembros];
+
+    const matchesSearch = !search || personas.some((p) =>
+      (p.nombre + " " + p.apellidos).toLowerCase().includes(search)
     );
-  }
 
-  if (filter !== "todos") {
-    rows = rows.filter(r => r.asistencia === filter);
-  }
+    const matchesFilter = filterValue === "todos" ||
+      personas.some((p) => p.asistencia === filterValue);
 
-  const familias = agruparFamilias(rows);
-  renderTable(familias);
+    return matchesSearch && matchesFilter;
+  });
+
+  renderTable(familiasFiltradas);
 }
 
 /* Ordenación */
@@ -146,6 +163,10 @@ function initSorting() {
 
 /* Export CSV */
 
+/* Escapa un valor para que sea un campo CSV seguro:
+   - Neutraliza posibles fórmulas (=, +, -, @) para evitar "CSV injection" en Excel/Sheets
+   - Duplica las comillas dobles internas
+   - Envuelve el valor entre comillas para proteger ; , saltos de línea, etc. */
 function csvField(value) {
   let str = String(value ?? "");
 

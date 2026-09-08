@@ -29,7 +29,10 @@
       <h1 class="hero-names">Juan José<span>&amp;</span>Miriam</h1>
       <p class="hero-date">4 · IX · 2027</p>
       <p class="hero-countdown" id="countdown"></p>
-      <a href="#rsvp" class="btn btn-outline">Confirmar asistencia</a>
+      <div class="hero-actions">
+        <a href="#rsvp" class="btn btn-outline">Confirmar asistencia</a>
+        <button type="button" id="addToCalendarBtn" class="btn btn-outline">📅 Añadir al calendario</button>
+      </div>
     </div>
     <a href="#info" class="hero-scroll" aria-label="Desplazar hacia abajo">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -263,6 +266,7 @@
     <div class="modal-content">
       <h3>¡Gracias por confirmar!</h3>
       <p>Tu asistencia ha sido registrada correctamente.</p>
+      <button type="button" id="addToCalendarModalBtn" class="btn btn-outline">📅 Añadir al calendario</button>
       <button id="closeModal" class="btn btn-primary">Cerrar</button>
     </div>
   </div>
