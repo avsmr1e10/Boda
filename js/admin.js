@@ -68,11 +68,11 @@ function renderTable(familias) {
     const trP = document.createElement("tr");
     trP.classList.add("family-row");
     trP.innerHTML = `
-      <td>${p.nombre} ${p.apellidos}</td>
+      <td>${escapeHtml(p.nombre)} ${escapeHtml(p.apellidos)}</td>
       <td>${edadReal(p)}</td>
       <td>${badge(p.asistencia)}</td>
-      <td>${p.intolerancias || "—"}</td>
-      <td>${p.mensaje || "—"}</td>
+      <td>${escapeHtml(p.intolerancias) || "—"}</td>
+      <td>${escapeHtml(p.mensaje) || "—"}</td>
     `;
     tbody.appendChild(trP);
 
@@ -80,10 +80,10 @@ function renderTable(familias) {
       const tr = document.createElement("tr");
       tr.classList.add("child-row");
       tr.innerHTML = `
-        <td>↳ ${m.nombre} ${m.apellidos}</td>
+        <td>↳ ${escapeHtml(m.nombre)} ${escapeHtml(m.apellidos)}</td>
         <td>${edadReal(m)}</td>
         <td>${badge(m.asistencia)}</td>
-        <td>${m.intolerancias || "—"}</td>
+        <td>${escapeHtml(m.intolerancias) || "—"}</td>
         <td>—</td>
       `;
       tbody.appendChild(tr);
@@ -145,9 +145,25 @@ function initSorting() {
 }
 
 /* Export CSV */
+
+function csvField(value) {
+  let str = String(value ?? "");
+
+  if (/^[=+\-@]/.test(str)) {
+    str = "'" + str;
+  }
+
+  str = str.replace(/"/g, '""');
+  return `"${str}"`;
+}
+
 function exportToCsv() {
-  const rows = [];
-  rows.push("id;vinculadoA;tipo;nombre;apellidos;asistencia;edadReal;intolerancias;mensaje;menuInfantil");
+  const headers = [
+    "id", "vinculadoA", "tipo", "nombre", "apellidos",
+    "asistencia", "edadReal", "intolerancias", "mensaje", "menuInfantil"
+  ];
+
+  const rows = [headers.map(csvField).join(";")];
 
   ALL_ROWS.forEach(r => {
     rows.push([
@@ -161,10 +177,15 @@ function exportToCsv() {
       r.intolerancias || "",
       r.mensaje || "",
       r.menuInfantil || ""
-    ].join(";"));
+    ].map(csvField).join(";"));
   });
 
-  const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+  // \uFEFF = BOM UTF-8: le indica a Excel que el archivo está en UTF-8
+  // (soluciona que las ñ y tildes salgan rotas). \r\n es el salto de línea
+  // estándar de CSV, más compatible con Excel que \n a secas.
+  const csvContent = "\uFEFF" + rows.join("\r\n");
+
+  const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;

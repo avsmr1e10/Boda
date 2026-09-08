@@ -1,4 +1,39 @@
+function checkAuth(req, res) {
+  const user = process.env.ADMIN_USER;
+  const pass = process.env.ADMIN_PASSWORD;
+
+  // Si no hay credenciales configuradas en el entorno, bloqueamos por seguridad
+  // en vez de dejar pasar la petición sin protección.
+  if (!user || !pass) {
+    res.status(500).json({ error: "Autenticación no configurada en el servidor" });
+    return false;
+  }
+
+  const auth = req.headers.authorization;
+
+  if (!auth || !auth.startsWith("Basic ")) {
+    res.setHeader("WWW-Authenticate", 'Basic realm="Panel de administración"');
+    res.status(401).json({ error: "No autorizado" });
+    return false;
+  }
+
+  const decoded = Buffer.from(auth.slice(6), "base64").toString("utf8");
+  const sepIndex = decoded.indexOf(":");
+  const providedUser = decoded.slice(0, sepIndex);
+  const providedPass = decoded.slice(sepIndex + 1);
+
+  if (providedUser !== user || providedPass !== pass) {
+    res.setHeader("WWW-Authenticate", 'Basic realm="Panel de administración"');
+    res.status(401).json({ error: "Credenciales incorrectas" });
+    return false;
+  }
+
+  return true;
+}
+
 export default async function handler(req, res) {
+  if (!checkAuth(req, res)) return;
+
   try {
     const googleEndpoint =
       "https://script.google.com/macros/s/AKfycbxKZSSuzVhSSuhbn5NuqktOwK1e1IfrWSxC05YBhlbrG0uB3PkR948d9DV7OcY2GsM7NA/exec";
